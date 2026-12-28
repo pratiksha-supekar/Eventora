@@ -1,71 +1,205 @@
 # Eventora – Event Booking & Management System
 
-Backend project built with Java 17, Spring Boot 3.4.5, Spring Data JPA, Spring Security, JWT, MySQL and OpenAPI/Swagger.
+Eventora is a full-stack web application designed to make event discovery, booking, and management easier. Users can explore events, book tickets, and manage their bookings. Organizers can manage events, while administrators can manage users, categories, venues, and organizer approvals.
 
-## Requirements
-- JDK 17
-- MySQL 8+
-- Maven 3.9+ (or included Maven wrapper)
+The project is developed using **React, Java Spring Boot, Spring Security, JWT Authentication, and MySQL**.
 
-## Configure database
-Create the database:
+## Features
+
+### 1. User Features
+- User registration and login.
+- Secure authentication using JWT.
+- Browse available events.
+- View event details.
+- Book event tickets.
+- View and manage bookings.
+- User profile management.
+
+### 2. Organizer Features
+- Apply for organizer access.
+- Manage events.
+- Create, update, and delete events.
+- Manage event-related information.
+- View bookings for organized events.
+
+### 3. Admin Features
+- Admin login and dashboard.
+- Manage users.
+- Manage event categories.
+- Manage venues.
+- Review and approve organizer applications.
+- Manage events and bookings.
+
+### 4. Booking & Payment Features
+- Event ticket booking.
+- Booking quantity validation.
+- Booking status management.
+- Mock payment processing.
+- Payment status tracking.
+
+## Technologies Used
+
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Bootstrap
+- React Router
+- Vite
+
+### Backend
+- Java 17
+- Spring Boot 3.4.5
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- JWT Authentication
+- Maven
+- Lombok
+
+### Database
+- MySQL 8
+
+### Development & Testing Tools
+- IntelliJ IDEA
+- Visual Studio Code
+- Postman
+- Swagger UI
+- Git
+- GitHub
+
+## Project Structure
+
+```text
+Eventora/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/eventora/
+│       │       ├── config/
+│       │       ├── controller/
+│       │       ├── dto/
+│       │       ├── entity/
+│       │       ├── exception/
+│       │       ├── repository/
+│       │       ├── security/
+│       │       └── service/
+│       │
+│       └── resources/
+│           └── application.properties
+│
+├── eventora-frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── assets/
+│   ├── public/
+│   └── package.json
+│
+├── pom.xml
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+Install the following before running the project:
+
+- Java JDK 17
+- Node.js and npm
+- MySQL 8
+- IntelliJ IDEA
+- Visual Studio Code (recommended)
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/pratiksha-supekar/Eventora.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd Eventora
+```
+
+### 2. Database Configuration
+
+Start MySQL and create the database:
+
 ```sql
 CREATE DATABASE eventora_db;
 ```
-Set environment variables in Windows PowerShell:
-```powershell
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD="your_mysql_password"
-$env:JWT_SECRET="replace_with_a_long_random_secret_at_least_32_bytes"
+
+The application uses the database connection configured through environment variables.
+
+### 3. Backend Configuration
+
+Open the backend project in IntelliJ IDEA.
+
+Navigate to:
+
+```text
+src/main/resources/application.properties
 ```
-Defaults are for local development only. Do not commit real passwords or JWT secrets.
 
-## Run
-```powershell
-.\mvnw.cmd clean spring-boot:run
-```
-Base URL: `http://localhost:8080`  
-Swagger UI: `http://localhost:8080/swagger-ui.html`  
-OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+**Environment Variables**
 
-## Authentication and roles
-1. Register at `POST /api/auth/register`.
-2. Login at `POST /api/auth/login`.
-3. Send `Authorization: Bearer <token>` to protected APIs.
+Configure these variables in your IntelliJ Run Configuration:
 
-Public registration always creates `USER`. Promote a trusted account locally using MySQL:
-```sql
-UPDATE users SET role = 'ADMIN' WHERE email = 'admin@example.com';
-UPDATE users SET role = 'ORGANIZER' WHERE email = 'organizer@example.com';
-```
-Log in again after changing a role to obtain a token with the new role.
 
-## Main API endpoints
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | `/api/auth/register` | Public |
-| POST | `/api/auth/login` | Public |
-| GET | `/api/events` | Public |
-| GET | `/api/events/{id}` | Public |
-| GET | `/api/events/search?title=music` | Public |
-| POST/PUT/DELETE | `/api/events` and `/api/events/{id}` | ORGANIZER / ADMIN |
-| GET | `/api/categories` | Public |
-| POST/PUT/DELETE | `/api/categories` and `/api/categories/{id}` | ADMIN |
-| GET | `/api/venues` | Public |
-| POST/PUT/DELETE | `/api/venues` and `/api/venues/{id}` | ADMIN |
-| GET/PUT | `/api/users/profile` | Authenticated user |
-| POST/GET | `/api/bookings` | Authenticated user |
-| GET | `/api/bookings/{id}` | Booking owner |
-| PUT | `/api/bookings/{id}/cancel` | Booking owner |
-| GET | `/api/admin/dashboard` | ADMIN |
-| GET | `/api/admin/users` | ADMIN |
-| GET | `/api/admin/bookings` | ADMIN |
+Test scenarios include:
 
-## Booking/payment note
-Bookings reserve seats and remain `PENDING` for payment. No real payment gateway is connected. Production requires a verified payment provider and webhook flow.
+- User registration and login.
+- JWT authentication.
+- Event management.
+- Category and venue management.
+- Booking creation.
+- Payment simulation.
+- Admin and organizer operations.
 
-## CORS
-Permitted local Vite origins: `http://localhost:5173` and `http://127.0.0.1:5173`. Update centralized CORS configuration for deployment.
+## Authentication and Authorization
 
-## Production follow-up
-Add Flyway/Liquibase migrations, HTTPS, rate limiting, refresh-token/revocation strategy, payment gateway integration, audit logging, pagination and comprehensive automated tests.
+Eventora uses Spring Security and JSON Web Tokens (JWT) for authentication.
+
+The application supports three user roles:
+
+| Role | Access |
+|---|---|
+| USER | Browse events and book tickets |
+| ORGANIZER | Manage events after authorization |
+| ADMIN | Administrative operations |
+
+Protected API endpoints require a valid JWT access token.
+
+## Security
+
+- Password-based authentication.
+- JWT-based authentication.
+- Role-based authorization.
+- Protected API endpoints.
+- Environment variables for sensitive configuration.
+- No real payment gateway integration; payments are simulated.
+
+## Future Enhancements
+
+- Integration with a real payment gateway.
+- Email notifications for bookings.
+- Event reviews and ratings.
+- Event search and filtering.
+- Ticket QR code generation.
+- Deployment and production monitoring.
+
+## Developer
+
+**Pratiksha Supekar**
+
+GitHub: https://github.com/pratiksha-supekar
+
+LinkedIn: https://www.linkedin.com/in/pratiksha-supekar-306a5027b/
+

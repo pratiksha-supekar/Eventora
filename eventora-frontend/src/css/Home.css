@@ -1,0 +1,244 @@
+
+/* General */
+.eventora-home {
+    font-family: Arial, sans-serif;
+    color: #202033;
+}
+
+/* Navbar */
+.eventora-navbar {
+    background: #ffffff;
+    padding: 18px 0;
+}
+
+.eventora-logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #29234b !important;
+}
+
+.eventora-logo span {
+    color: #7957e8;
+}
+
+.nav-link {
+    color: #555 !important;
+    margin: 0 12px;
+    font-weight: 500;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.login-btn {
+    text-decoration: none;
+    color: #29234b;
+    font-weight: 600;
+}
+
+.register-btn,
+.explore-btn {
+    background: #7957e8;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(120deg, #211b43, #49317c);
+    color: white;
+    padding: 110px 0;
+}
+
+.hero-label {
+    color: #c4b2ff;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero-section h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero-section h1 span {
+    color: #bda6ff;
+}
+
+.hero-description {
+    color: #ded8ef;
+    font-size: 18px;
+    max-width: 550px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Sections */
+.categories-section,
+.events-section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: #7957e8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+/* Category Cards */
+.category-card {
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px solid #eeeaf7;
+    border-radius: 15px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.category-card:hover,
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.category-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.category-card p {
+    color: #777;
+    margin-top: 10px;
+}
+
+/* Event Cards */
+.events-section {
+    background: #f8f7fc;
+}
+
+.event-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.event-image {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.tech-image {
+    background: #e5e0ff;
+}
+
+.music-image {
+    background: #ffe5ed;
+}
+
+.business-image {
+    background: #e0efff;
+}
+
+.event-info {
+    padding: 25px;
+}
+
+.event-info span {
+    color: #7957e8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.event-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.event-info p {
+    color: #777;
+    font-size: 14px;
+}
+
+.event-info h4 {
+    color: #29234b;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.book-btn {
+    background: #7957e8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    width: 100%;
+}
+
+/* Footer */
+.eventora-footer {
+    background: #211b43;
+    color: white;
+    text-align: center;
+    padding: 45px 0;
+}
+
+.eventora-footer h2 {
+    font-weight: 800;
+}
+
+.eventora-footer p {
+    color: #c5bfd7;
+    margin-top: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 75px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 42px;
+    }
+
+    .nav-buttons {
+        padding-top: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+}

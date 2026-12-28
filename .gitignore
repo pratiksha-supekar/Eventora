@@ -1,0 +1,42 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# React
+eventora-frontend/node_modules/
+eventora-frontend/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs and operating system
+*.log
+.DS_Store
+Thumbs.db
+HELP.md
+
+# Local Spring Boot configuration
+application-local.properties
+src/main/resources/application-local.properties
+
+# Frontend build and test files
+eventora-frontend/coverage/
+eventora-frontend/.vite/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+
+# Local environment files
+.env
+.env.*
+!.env.example

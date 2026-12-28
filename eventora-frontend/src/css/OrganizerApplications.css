@@ -1,0 +1,192 @@
+
+.organizer-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.organizer-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.organizer-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #252545;
+}
+
+.organizer-header p {
+    color: #666;
+    margin-top: 10px;
+}
+
+.organizer-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.organizer-card h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+    color: #252545;
+}
+
+.organizer-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.organizer-card label {
+    font-weight: 600;
+}
+
+.organizer-card textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 15px;
+}
+
+.organizer-card button,
+.application-actions button,
+.refresh-button {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.organizer-card form button {
+    background: #5145cd;
+    color: white;
+    align-self: flex-start;
+}
+
+.organizer-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.application-item {
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    padding: 20px;
+    margin: 18px 0;
+}
+
+.application-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.application-top h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.application-item p {
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.application-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.application-status.pending {
+    background: #fff1c2;
+    color: #8a6100;
+}
+
+.application-status.approved {
+    background: #d8f5e2;
+    color: #18733a;
+}
+
+.application-status.rejected {
+    background: #ffe0e0;
+    color: #b42323;
+}
+
+.application-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.approve-button {
+    background: #198754;
+    color: white;
+}
+
+.reject-button {
+    background: #dc3545;
+    color: white;
+}
+
+.refresh-button {
+    background: #5145cd;
+    color: white;
+    margin-top: 12px;
+}
+
+.organizer-success,
+.organizer-error,
+.organizer-info {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 18px 0;
+}
+
+.organizer-success {
+    background: #d8f5e2;
+    color: #18733a;
+}
+
+.organizer-error {
+    background: #ffe0e0;
+    color: #b42323;
+}
+
+.organizer-info {
+    background: #e5efff;
+    color: #24529b;
+}
+
+.organizer-loading {
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .organizer-page {
+        padding: 12px;
+    }
+
+    .organizer-card {
+        padding: 18px;
+    }
+
+    .organizer-header h1 {
+        font-size: 25px;
+    }
+
+    .application-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

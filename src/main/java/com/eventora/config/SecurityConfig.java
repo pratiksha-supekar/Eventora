@@ -61,8 +61,11 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**", "/swagger-ui/**",
                     "/swagger-ui.html", "/v3/api-docs/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/events/**",
-                    "/api/categories/**", "/api/venues/**").permitAll()
+                .requestMatchers(HttpMethod.GET,
+    "/api/events", "/api/events/**",
+    "/api/categories", "/api/categories/**",
+    "/api/venues", "/api/venues/**"
+).permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .addFilterBefore(jwtAuthenticationFilter,

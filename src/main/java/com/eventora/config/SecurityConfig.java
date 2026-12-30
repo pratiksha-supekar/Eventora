@@ -29,8 +29,7 @@ public class SecurityConfig {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
-    // The JWT filter is inserted into Spring Security's chain below.
-    // Disable its separate servlet-container registration to avoid running it twice.
+    
     @Bean
     public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(
             JwtAuthenticationFilter filter) {
@@ -66,8 +65,10 @@ public class SecurityConfig {
     "/api/categories", "/api/categories/**",
     "/api/venues", "/api/venues/**"
 ).permitAll()
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .anyRequest().authenticated())
+
+                                   .requestMatchers("/api/admin/**").hasRole("ADMIN")
+.requestMatchers("/", "/error").permitAll()
+.anyRequest().authenticated()
             .addFilterBefore(jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class);
         return http.build();
